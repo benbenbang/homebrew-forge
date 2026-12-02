@@ -9,26 +9,26 @@ require_relative "../scripts/github_prv_repo_download_strategy"
 class Macc < Formula
   desc "Multi-Agent Communication Center server, watcher and migrations"
   homepage "https://github.com/bitbrew-dev/macc"
-  version "0.12.0"
+  version "0.14.0"
   license "Elastic-2.0"
 
   # Platform-specific URLs using the custom download strategy
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/bitbrew-dev/macc/releases/download/v#{version}/macc_v#{version}_darwin_arm64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "518f36cd7bc05e8a7431e75e5e4deefe7b4bc89ca209bb443dd0ea45e17fa4be"
+    sha256 "2f398a65b89e3ae0e3bd4f93ecfd8df147e6d10638dbb9d0d43a232e535c3ae0"
   elsif OS.mac? && Hardware::CPU.intel?
     url "https://github.com/bitbrew-dev/macc/releases/download/v#{version}/macc_v#{version}_darwin_amd64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "4ef15f38f8a7e4ebf4e964c698730f8afbae1c9776b5d67c272c220264a1e818"
+    sha256 "2be51b469b33d62f95c68f39c457ecf9357d9b19e6a2af2e678a7ff5e1969e8b"
   elsif OS.linux? && Hardware::CPU.arm?
     url "https://github.com/bitbrew-dev/macc/releases/download/v#{version}/macc_v#{version}_linux_arm64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "af993d19bfb16b2e456b0f102074e1feac60f7c90fee4516ca6860647b01f1a0"
+    sha256 "f208479a8f61e3f19019e28c709c492051b5e038d4386b7df4f355b5d1caeded"
   elsif OS.linux? && Hardware::CPU.intel?
     url "https://github.com/bitbrew-dev/macc/releases/download/v#{version}/macc_v#{version}_linux_amd64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "72009ace0e28eae6448e3f9392b8991ca8331d6e8bc68cada839323c68028ae0"
+    sha256 "81664b17f33df938249fbccdb083183685f092739cd707d05cf2211b8d37379f"
   end
 
   def install
