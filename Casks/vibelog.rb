@@ -17,8 +17,8 @@ rescue LoadError
 end
 
 cask "vibelog" do
-  version "1.8.0"
-  sha256 "af9e3aeb280cf8dfc604fd56f36f0a5fd4875be2939411e1a08b0e4f06082225"
+  version "1.8.1"
+  sha256 "0641af57603724658611640cf20ae072338188509dea1a05661cb51ae448e0bc"
 
   url "https://github.com/benbenbang/vibelog/releases/download/#{version}/vibelog_#{version}_universal.dmg",
       using: GitHubPrivateRepositoryReleaseDownloadStrategy
