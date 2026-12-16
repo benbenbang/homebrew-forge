@@ -9,7 +9,7 @@ brew tap benbenbang/forge
 brew install benbenbang/forge/tomlv
 
 # Cask (macOS app)
-brew install --cask benbenbang/forge/cclog
+brew install --cask benbenbang/forge/vibelog
 ```
 
 > Private formulae/casks need a token with repo access:
@@ -38,10 +38,10 @@ utilize the `cask.rb` (see [docs/cask_usage.md](docs/cask_usage.md))
 
 ```bash
 # Bump version + refresh sha256 from the new release
-ruby cask.rb benbenbang/cclog -f Casks/cclog.rb -v 1.1.0
+ruby cask.rb benbenbang/vibelog -f Casks/vibelog.rb -v 1.1.0
 
 # Refresh sha256 only, no version bump
-ruby cask.rb benbenbang/cclog -f Casks/cclog.rb
+ruby cask.rb benbenbang/vibelog -f Casks/vibelog.rb
 
 # Show help
 ruby cask.rb --help

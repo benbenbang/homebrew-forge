@@ -35,10 +35,10 @@ Casks (macOS apps shipped as `.dmg`/`.pkg`/`.zip`) use `cask.rb` instead of `pac
 
 ```bash
 # Update version + sha256
-./cask.rb benbenbang/cclog -f Casks/cclog.rb -v 1.1.0
+./cask.rb benbenbang/vibelog -f Casks/vibelog.rb -v 1.1.0
 
 # Update sha256 only (no version bump)
-./cask.rb benbenbang/cclog -f Casks/cclog.rb
+./cask.rb benbenbang/vibelog -f Casks/vibelog.rb
 ```
 
 A separate script is warranted because casks differ from formulae: `sha256` precedes `url`, the filename is usually `#{version}`-interpolated, and there's typically one universal artifact. `cask.rb` pairs each `url` to its nearest `sha256`, so arch-split `on_arm`/`on_intel` casks update correctly too.

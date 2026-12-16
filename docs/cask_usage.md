@@ -19,13 +19,13 @@ A tap hosts both at once; no extra setup beyond creating the `Casks/` directory.
 
 ```bash
 # Bump version + refresh sha256 from the new release
-ruby cask.rb benbenbang/cclog -f Casks/cclog.rb -v 1.1.0
+ruby cask.rb benbenbang/vibelog -f Casks/vibelog.rb -v 1.1.0
 
 # Refresh sha256 only (asset re-uploaded under the same version)
-ruby cask.rb benbenbang/cclog -f Casks/cclog.rb
+ruby cask.rb benbenbang/vibelog -f Casks/vibelog.rb
 
 # Auto-detect the cask (only one file under Casks/)
-ruby cask.rb benbenbang/cclog -v 1.1.0
+ruby cask.rb benbenbang/vibelog -v 1.1.0
 
 # Help
 ruby cask.rb --help
@@ -46,17 +46,17 @@ ruby cask.rb --help
 ## Example
 
 ```bash
-ruby cask.rb benbenbang/cclog -f Casks/cclog.rb -v 1.1.0
+ruby cask.rb benbenbang/vibelog -f Casks/vibelog.rb -v 1.1.0
 ```
 
 ```
-📦 Fetching release assets from benbenbang/cclog...
+📦 Fetching release assets from benbenbang/vibelog...
 ✓ Found release: 1.1.0
 ✓ Version: 1.0.0 → 1.1.0
-✓ Cask 'Casks/cclog.rb' updated successfully!
+✓ Cask 'Casks/vibelog.rb' updated successfully!
 
 📝 Updated 1 checksum(s):
-  ✓ CCLog_1.1.0_universal.dmg
+  ✓ vibelog_1.1.0_universal.dmg
     4dd550b3af28975d... → <new digest>...
 ```
 
@@ -65,7 +65,7 @@ ruby cask.rb benbenbang/cclog -f Casks/cclog.rb -v 1.1.0
 See [`examples/cask_example.rb`](../examples/cask_example.rb) for a full template.
 Key points:
 
-- **Interpolate the version in the url** (`CCLog_#{version}_universal.dmg`) so a bump
+- **Interpolate the version in the url** (`vibelog_#{version}_universal.dmg`) so a bump
   only touches `version` + `sha256`.
 - **Private repos** reuse the tap's download strategy — add
   `require_relative "../scripts/github_prv_repo_download_strategy"` at the top and

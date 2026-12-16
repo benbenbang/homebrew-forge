@@ -16,7 +16,7 @@ rescue LoadError
   end
 end
 
-cask "cclog" do
+cask "vibelog" do
   version "1.8.0"
   sha256 "af9e3aeb280cf8dfc604fd56f36f0a5fd4875be2939411e1a08b0e4f06082225"
 

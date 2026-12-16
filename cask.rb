@@ -13,7 +13,7 @@
 #   ./cask.rb OWNER/REPO -f Casks/<name>.rb                # refresh sha256 only
 #
 # Example:
-#   ./cask.rb benbenbang/cclog -f Casks/cclog.rb -v 1.1.0
+#   ./cask.rb benbenbang/vibelog -f Casks/vibelog.rb -v 1.1.0
 
 require 'json'
 require 'optparse'
@@ -38,10 +38,10 @@ parser = OptionParser.new do |opts|
     puts ""
     puts "Examples:"
     puts "  # Bump version + refresh sha256 from the new release"
-    puts "  #{$PROGRAM_NAME} benbenbang/cclog -f Casks/cclog.rb -v 1.1.0"
+    puts "  #{$PROGRAM_NAME} benbenbang/vibelog -f Casks/vibelog.rb -v 1.1.0"
     puts ""
     puts "  # Refresh sha256 only (re-uploaded asset, same version)"
-    puts "  #{$PROGRAM_NAME} benbenbang/cclog -f Casks/cclog.rb"
+    puts "  #{$PROGRAM_NAME} benbenbang/vibelog -f Casks/vibelog.rb"
     exit 0
   end
 end
@@ -149,8 +149,8 @@ end
 # ---- patching ---------------------------------------------------------------
 
 # Build the set of names an asset might appear as inside the cask's url line:
-#   - the literal name as uploaded:            CCLog_1.0.0_universal.dmg
-#   - the version-templated form (interpolated): CCLog_#{version}_universal.dmg
+#   - the literal name as uploaded:            vibelog_1.0.0_universal.dmg
+#   - the version-templated form (interpolated): vibelog_#{version}_universal.dmg
 # Matching either keeps both styles of cask working.
 def name_variants(asset_name, version)
   variants = [asset_name]
