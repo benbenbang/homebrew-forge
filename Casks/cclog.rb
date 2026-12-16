@@ -17,25 +17,32 @@ rescue LoadError
 end
 
 cask "cclog" do
-  version "1.7.0"
-  sha256 "4b80502f12a5d90a8edecae04de8b06c3c3f675f0661791ce3f186d390a1dff0"
+  version "1.8.0"
+  sha256 "af9e3aeb280cf8dfc604fd56f36f0a5fd4875be2939411e1a08b0e4f06082225"
 
-  url "https://github.com/benbenbang/cclog/releases/download/#{version}/CCLog_#{version}_universal.dmg",
+  url "https://github.com/benbenbang/vibelog/releases/download/#{version}/vibelog_#{version}_universal.dmg",
       using: GitHubPrivateRepositoryReleaseDownloadStrategy
-  name "CCLog"
-  desc "Native app for reading Claude Code session logs"
-  homepage "https://github.com/benbenbang/cclog"
+  name "vibelog"
+  desc "Native app for reading Claude Code and Codex session logs"
+  homepage "https://github.com/benbenbang/vibelog"
 
   depends_on macos: :big_sur
 
-  app "CCLog.app"
+  app "vibelog.app"
+  # Terminal command `vibelog`: the launcher bundled in the app (`open -a`, so it
+  # brings an open window forward instead of starting a second copy).
+  binary "#{appdir}/vibelog.app/Contents/Resources/vibelog"
 
+  # The bundle identifier stayed dev.bitbrew.cclog through the vibelog rebrand,
+  # so existing installs keep their settings.
   uninstall quit: "dev.bitbrew.cclog"
 
   zap trash: [
+    "~/.local/bin/vibelog",
     "~/Library/Application Support/dev.bitbrew.cclog",
     "~/Library/Caches/dev.bitbrew.cclog",
     "~/Library/Preferences/dev.bitbrew.cclog.plist",
     "~/Library/Saved Application State/dev.bitbrew.cclog.savedState",
+    "~/Library/WebKit/dev.bitbrew.cclog",
   ]
 end
