@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "brooklyn" do
-  version "2.2.0"
-  sha256 "5bef42867ac12344861fe75372f07706cd4fee547f94e72f6d73ae4166ba8120"
+  version "2.2.1"
+  sha256 "902d6e020960efffa037870c08bac5ad7cc7e44a62d65fbcb08045514f384fdd"
 
   url "https://github.com/benbenbang/Brooklyn/releases/download/#{version}/Brooklyn.saver.zip"
   name "Brooklyn"
