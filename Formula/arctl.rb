@@ -8,26 +8,26 @@ require_relative "../scripts/github_prv_repo_download_strategy"
 class Arctl < Formula
   desc "Arctl manage the complete lifecycle of the Airflow Helm deployment on a local k3d cluster"
   homepage "https://github.com/benbenbang/areo"
-  version "2.4.0"
+  version "2.7.0"
   license "Proprietary"
 
   # Platform-specific URLs using the custom download strategy
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/benbenbang/areo/releases/download/#{version}/arctl-darwin-arm64",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "ca4f229d9f54d98be1d55b1c71b424c76db0809b4a29b63e5158b7add89bfbc5"
+    sha256 "3fd3069d1127e2095f2369830ae34ccd0b8527607b4a7e2b76f451e8199c7621"
   elsif OS.mac? && Hardware::CPU.intel?
     url "https://github.com/benbenbang/areo/releases/download/#{version}/arctl-darwin-amd64",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "a023854837335eb1f64bddb85f284d280fe7f8f3402c3e31151de551977d983c"
+    sha256 "5ca331bcd64d170413c34c15ce756044b128d66ef75a8fc6a8305285128266c7"
   elsif OS.linux? && Hardware::CPU.arm?
     url "https://github.com/benbenbang/areo/releases/download/#{version}/arctl-linux-arm64",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "cd4f4c65281a1f9a1159ad02540a6f9c7a8bf161c3f3acb349ce6c0bb92cda5b"
+    sha256 "0e1c4e210593b76ee3644af1b59fc075cfdb9da86a298b2ea4d348e3bf662c9e"
   elsif OS.linux? && Hardware::CPU.intel?
     url "https://github.com/benbenbang/areo/releases/download/#{version}/arctl-linux-amd64",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "a92ab164df6dfb30baf127337746a43c683dc0cf51db83acd8d33c1c70c4fb0e"
+    sha256 "8bf630283b24596babce78dd333d7cb1b27c0999f32b8963df8273fe750ced0f"
   end
 
   def install
