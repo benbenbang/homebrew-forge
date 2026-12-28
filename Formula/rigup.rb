@@ -8,26 +8,26 @@ require_relative "../scripts/github_prv_repo_download_strategy"
 class Rigup < Formula
   desc "Project configuration generator for development workflows"
   homepage "https://github.com/benbenbang/rigup"
-  version "3.0.0"
+  version "3.1.0"
   license "Proprietary"
 
   # Platform-specific URLs using the custom download strategy
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/benbenbang/rigup/releases/download/v#{version}/rig-darwin-arm64",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "9f6d85a9ebb82ebc0ab34866226b6670b14dd09281638dd72c0a5ce5ec6419ce"
+    sha256 "6d02d44a033b5e296684382be60188fa05301b001d92e4b37c25c3e291246267"
   elsif OS.mac? && Hardware::CPU.intel?
     url "https://github.com/benbenbang/rigup/releases/download/v#{version}/rig-darwin-amd64",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "ba6eaaa092b5f7790e549cde54f23742ff8264ed9ca0e00c8d45a416788a97f6"
+    sha256 "5094db2003b61504927cf943e514474f137c53276384806ba9d1f823a2db6eb4"
   elsif OS.linux? && Hardware::CPU.arm?
     url "https://github.com/benbenbang/rigup/releases/download/v#{version}/rig-linux-arm64",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "b90a9ff85c872c8f93dba8a1398b7b513058dde41dcf4f59f43acc9dbb91988b"
+    sha256 "decb279e20e8f97f7f56e566c8f40b0e133a10ecea29967eb7569c06c4c7577a"
   elsif OS.linux? && Hardware::CPU.intel?
     url "https://github.com/benbenbang/rigup/releases/download/v#{version}/rig-linux-amd64",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
-    sha256 "80d2dd787919d26fe6bc4c09ab72a8a1713cbbc6dd9f19d366f55e9aa9bb647b"
+    sha256 "f0e0ad02e8a12bcd16ba4537123c1ea61ba3906e28b4161e68ef381dc66fa222"
   end
 
   def install
